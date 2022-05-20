@@ -35,7 +35,7 @@ CottonToAT <- read.table("CottonToAT.txt",header = TRUE)
 
 # joins
 
-```{r fig.height=10}
+```r
 combine <- left_join(CottonToAT, CottonGenes)
 combine <- subset(combine,!grepl("scaffold",seqid))
 combine <- left_join(combine,ATGenes)
@@ -49,7 +49,7 @@ ggplot(combine.A01,
 
 # all chromosomes
 
-```{r fig.height=16, fig.width=8}
+```r
 myplot <- ggplot(combine,
        aes(x = start, y = Arab_start, color = Arab_seqid)) +
   geom_point() +
