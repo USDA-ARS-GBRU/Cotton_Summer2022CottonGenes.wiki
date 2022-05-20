@@ -25,7 +25,7 @@ When you save the notebook, an HTML file containing the code and output will be 
 The preview shows you a rendered HTML copy of the contents of the editor. Consequently, unlike *Knit*, *Preview* does not run any R code chunks. Instead, the output of the chunk when it was last run in the editor is displayed.
 # loading gff3
 
-```{r}
+```r
 ATGenes <- read.table("ATGenes.txt",header = TRUE)
 CottonGenes <- read.table("CottonGenes.txt",header = TRUE)
 CottonToAT <- read.table("CottonToAT.txt",header = TRUE)
