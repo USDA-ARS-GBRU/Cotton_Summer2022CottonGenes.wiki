@@ -1,4 +1,4 @@
-# Steps go here
+# Extract the items without functional information
 ```bash
 grep "unknown" Ghirsutum_527_v2.1.annotation_info.txt > ~/project/DUF.txt
 grep "Unknown" Ghirsutum_527_v2.1.annotation_info.txt >> ~/project/DUF.txt
