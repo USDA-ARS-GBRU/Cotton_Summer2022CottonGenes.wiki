@@ -10,5 +10,5 @@ head -n 9 Ghirsutum_527_v2.1.protein.fa > Test.fasta
 # remove the asterisk
 cat Test.fasta | sed "s/\*//g" > Test_fixed.fasta
 # how long does it take to run?
-agbase_interproscan -i Test_fixed.fa -o test_output -f TSV
+agbase_interproscan -i Test_fixed.fasta -o test_output -f TSV
 ```
