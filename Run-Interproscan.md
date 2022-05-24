@@ -1,3 +1,4 @@
+Instructions are here: https://agbase-docs.readthedocs.io/en/latest/interproscan/using_iprs_ceres.html
 ```bash
 # get an interactive node
 salloc
