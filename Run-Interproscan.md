@@ -36,5 +36,6 @@ while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../fasta/"$p"; done <
 sbatch --export=filename="$fname" ../run_interpro.sh
 # check what's running  
 squeue -u grant.billings
+cd /project/gbru_fy22_cottongenes/fastalists/
 for fname in $(ls x*); do echo "$fname"; sbatch --export=filename="$fname" ../run_interpro.sh; done
 ```
