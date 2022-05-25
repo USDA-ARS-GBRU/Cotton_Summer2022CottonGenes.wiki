@@ -39,3 +39,9 @@ squeue -u grant.billings
 cd /project/gbru_fy22_cottongenes/fastalists/
 for fname in $(ls x*); do echo "$fname"; sbatch --export=filename="$fname" ../run_interpro.sh; done
 ```
+
+# combine output
+```bash
+cd /project/gbru_fy22_cottongenes/interpro_output/
+cat *.tsv > /project/gbru_fy22_cottongenes/interpro_all.tsv
+```
