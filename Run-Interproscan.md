@@ -11,4 +11,4 @@ cat Test.fasta | sed "s/\*//g" > Test_fixed.fasta
 # how long does it take to run?
 interproscan.sh -d test1 -f tsv -i Test_fixed.fasta
 ```
-# Takes about 1.5 min per protein
+Takes about 1.5 min per protein
