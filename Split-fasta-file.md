@@ -20,6 +20,15 @@ cat allfasta.txt | split --lines=100
 
 module load interproscan/5.44-79.0
 
-while read p; do interproscan.sh -d . -f tsv -i "$p"; done < "$filename"
+cd /project/gbru_fy22_cottongenes/interpro_output/
+pwd
+echo "$filename"
 
+# while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../"$p"; done < "$filename"
+```
+```bash
+sbatch --export=filename="$fname" ../run_interpro.sh
+# check what's running  
+squeue -u grant.billings
+for fname in $(ls x*); do echo "$fname"; done
 ```
