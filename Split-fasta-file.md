@@ -24,7 +24,7 @@ cd /project/gbru_fy22_cottongenes/interpro_output/
 pwd
 echo "$filename"
 
-# while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../"$p"; done < "$filename"
+while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../fasta/"$p"; done < /project/gbru_fy22_cottongenes/fastalists/"$filename"
 ```
 ```bash
 sbatch --export=filename="$fname" ../run_interpro.sh
