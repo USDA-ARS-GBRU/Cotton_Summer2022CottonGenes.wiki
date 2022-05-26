@@ -29,7 +29,7 @@ cd /project/gbru_fy22_cottongenes/interpro_output/
 pwd
 echo "$filename"
 squeue -u $USER -h | awk '{print $1}' | xargs scancel
-while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../fasta/"$p"; done < /project/gbru_fy22_cottongenes/fastalists/"$filename"
+while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../fasta/"$p" -dp; done < /project/gbru_fy22_cottongenes/fastalists/"$filename"
 ```
 # then run that script for each of the input files
 ```bash
