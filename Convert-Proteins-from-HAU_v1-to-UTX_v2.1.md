@@ -9,6 +9,8 @@ mv Ghirsutumv1.1_gene_peptide.fasta HAU_v1_protein.fasta
 # get interactive node and make blast database
 ```bash
 salloc
-module load blast
+# load the module
+module load blast+
+# make the database
 makeblastdb -in HAU_v1_protein.fasta -dbtype prot -parse_seqids -input_type fasta -title "HAU v1" -out HAU
 ```
