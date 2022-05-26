@@ -8,6 +8,7 @@ mv Ghirsutumv1.1_gene_peptide.fasta HAU_v1_protein.fasta
 ```
 # get interactive node and make blast database
 ```bash
+cd /project/gbru_fy22_cottongenes/assemblies/HAU_v1
 salloc
 # load the module
 module load blast+
