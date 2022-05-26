@@ -31,14 +31,6 @@ echo "$filename"
 squeue -u $USER -h | awk '{print $1}' | xargs scancel
 while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../fasta/"$p"; done < /project/gbru_fy22_cottongenes/fastalists/"$filename"
 ```
-# rerun for some of them that did not finish (proteins probably too big)
-```bash 
-# cancel running jobs
-
-for p in xgy xgz xha xhb xhc xhd xhe xhf xhg xhh xhi xhj xhk xhl xft xfu xfv xfw xfx xfy xfz xga xgb xgc xgd xge xgf xgg xgh xcs xct xcu xcv xcw xcx xcy xcz xda xdb; do echo interproscan.sh -d . -f tsv -i ../fasta/"$p"; done
---
-```
-
 # then run that script for each of the input files
 ```bash
 sbatch --export=filename="$fname" ../run_interpro.sh
@@ -46,6 +38,14 @@ sbatch --export=filename="$fname" ../run_interpro.sh
 squeue -u grant.billings
 cd /project/gbru_fy22_cottongenes/fastalists/
 for fname in $(ls x*); do echo "$fname"; sbatch --export=filename="$fname" ../run_interpro.sh; done
+```
+# rerun for some of them that did not finish (proteins probably too big)
+```bash 
+# cancel running jobs
+squeue -u $USER -h | awk '{print $1}' | xargs scancel
+# submit the new jobs
+for p in xgy xgz xha xhb xhc xhd xhe xhf xhg xhh xhi xhj xhk xhl xft xfu xfv xfw xfx xfy xfz xga xgb xgc xgd xge xgf xgg xgh xcs xct xcu xcv xcw xcx xcy xcz xda xdb; do echo interproscan.sh -d . -f tsv -i ../fasta/"$p"; done
+--
 ```
 
 # combine output
