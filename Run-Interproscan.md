@@ -16,8 +16,8 @@ Create a job that we can run for each file containing 10 proteins:
 ```bash
 #!/bin/bash
 #SBATCH -N 1                  # number of nodes
-#SBATCH -n 1                  # n processor core(s) per node X 2 threads per core
-#SBATCH --mem=16GB            # maximum memory per node
+#SBATCH -n 18                  # n processor core(s) per node X 2 threads per core
+#SBATCH --mem=54GB            # maximum memory per node
 #SBATCH -p short              # standard node(s)
 #SBATCH -J interpro           # job name
 #SBATCH --account="gbru_fy22_cottongenes" # account name
@@ -28,9 +28,17 @@ module load interproscan/5.44-79.0
 cd /project/gbru_fy22_cottongenes/interpro_output/
 pwd
 echo "$filename"
-
+squeue -u $USER -h | awk '{print $1}' | xargs scancel
 while read p; do echo "$p"; interproscan.sh -d . -f tsv -i ../fasta/"$p"; done < /project/gbru_fy22_cottongenes/fastalists/"$filename"
 ```
+# rerun for some of them that did not finish (proteins probably too big)
+```bash 
+# cancel running jobs
+
+for p in xgy xgz xha xhb xhc xhd xhe xhf xhg xhh xhi xhj xhk xhl xft xfu xfv xfw xfx xfy xfz xga xgb xgc xgd xge xgf xgg xgh xcs xct xcu xcv xcw xcx xcy xcz xda xdb; do echo interproscan.sh -d . -f tsv -i ../fasta/"$p"; done
+--
+```
+
 # then run that script for each of the input files
 ```bash
 sbatch --export=filename="$fname" ../run_interpro.sh
