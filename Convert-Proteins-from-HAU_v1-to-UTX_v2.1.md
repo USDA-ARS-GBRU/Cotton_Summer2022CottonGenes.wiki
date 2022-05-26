@@ -13,4 +13,6 @@ salloc
 module load blast+
 # make the database
 makeblastdb -in HAU_v1_protein.fasta -dbtype prot -parse_seqids -input_type fasta -title "HAU v1" -out HAU
+# test query
+blastp -db HAU -query test.fasta -out test.out -outfmt 6 -num_threads 1 -num_alignments 1
 ```
