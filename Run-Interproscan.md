@@ -39,7 +39,7 @@ squeue -u grant.billings
 cd /project/gbru_fy22_cottongenes/fastalists/
 for fname in $(ls x*); do echo "$fname"; sbatch --export=filename="$fname" ../run_interpro.sh; done
 ```
-# rerun for some of them that did not finish (proteins probably too big)
+# rerun for some of them that did not finish (added -dp to do local calculation)
 ```bash 
 # cancel running jobs
 squeue -u $USER -h | awk '{print $1}' | xargs scancel
