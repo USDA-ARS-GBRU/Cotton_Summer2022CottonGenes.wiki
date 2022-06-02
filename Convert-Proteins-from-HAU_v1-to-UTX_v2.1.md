@@ -18,12 +18,15 @@ makeblastdb -in HAU_v1_protein.fasta -dbtype prot -parse_seqids -input_type fast
 blastp -db HAU -query /project/gbru_fy22_cottongenes/fasta/Gohir.A01G014076.1.p.fasta -out test.out -outfmt 6 -num_threads 1 -num_alignments 10
 ```
 # extract fasta sequences from the priority list
+We did this by saving output from the data.frame in R.
 ```bash
 # fill in here
 ```
 # run with blastp
 ```bash
-# fill in here
+# the & puts the command in the background
+# make sure you run this in an interactive node!
+blastp -db HAU -query /project/gbru_fy22_cottongenes/assemblies/HAU_v1/UTX.fasta -out UTX_to_HAU.out -outfmt 6 -num_threads 1 -num_alignments 10 &
 ```
 # extract best match in HAU coming from UTX_v2.1
 ```bash
