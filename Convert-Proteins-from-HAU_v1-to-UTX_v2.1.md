@@ -15,7 +15,7 @@ module load blast+
 # make the database
 makeblastdb -in HAU_v1_protein.fasta -dbtype prot -parse_seqids -input_type fasta -title "HAU v1" -out HAU
 # test query
-blastp -db HAU -query /project/gbru_fy22_cottongenes/fasta/Gohir.A01G014076.1.p.fasta -out test.out -outfmt 6 -num_threads 1 -num_alignments 1
+blastp -db HAU -query /project/gbru_fy22_cottongenes/fasta/Gohir.A01G014076.1.p.fasta -out test.out -outfmt 6 -num_threads 1 -num_alignments 10
 ```
 # extract fasta sequences from the priority list
 ```bash
