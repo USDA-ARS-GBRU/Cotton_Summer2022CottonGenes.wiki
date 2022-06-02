@@ -7,8 +7,8 @@ A second option is the HAU v1 genome assembly, and we should be able to convert 
 
 # Copy a gene list from a supplement
 # Save into a text file in /RNAseq
-Type `nano AUTHOR_YEAR_DESCRIPTION.txt`
-Then paste with `Ctrl+Shift+V`
-Then save with "Ctrl+X"
-Tell it to accept to the save by pressing `Shift+Y`
+Type `nano AUTHOR_YEAR_DESCRIPTION.txt`  
+Then paste with `Ctrl+Shift+V`  
+Then save with "Ctrl+X"  
+Tell it to accept to the save by pressing `Shift+Y`  
 Then press `Enter`
