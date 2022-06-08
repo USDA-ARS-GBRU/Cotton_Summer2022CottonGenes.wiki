@@ -28,6 +28,24 @@ We did this by saving output from the data.frame in R.
 # make sure you run this in an interactive node!
 blastp -db HAU -query /project/gbru_fy22_cottongenes/assemblies/HAU_v1/UTX.fasta -out UTX_to_HAU.out -outfmt 6 -num_threads 1 -num_alignments 10 &
 ```
+# submit as a batch job
+```bash
+#!/bin/bash
+#SBATCH -N 1                  # number of nodes
+#SBATCH -n 18                  # n processor core(s) per node X 2 threads per core
+#SBATCH --mem=54GB            # maximum memory per node
+#SBATCH -p short              # standard node(s)
+#SBATCH -J blast           # job name
+#SBATCH --account="gbru_fy22_cottongenes" # account name
+
+# load the blast+ module
+module load blast+
+
+# change directories
+cd /project/gbru_fy22_cottongenes/assemblies/HAU_v1/
+
+blastp -db HAU -query /project/gbru_fy22_cottongenes/assemblies/HAU_v1/UTX.fasta -out UTX_to_HAU.out -outfmt 6 -num_threads 18 -num_alignments 10
+```
 # extract best match in HAU coming from UTX_v2.1
 ```bash
 # fill in here
