@@ -29,6 +29,7 @@ We did this by saving output from the data.frame in R.
 blastp -db HAU -query /project/gbru_fy22_cottongenes/assemblies/HAU_v1/UTX.fasta -out UTX_to_HAU.out -outfmt 6 -num_threads 1 -num_alignments 10 &
 ```
 # submit as a batch job
+run as `sbatch run_blastp.sh`
 ```bash
 #!/bin/bash
 #SBATCH -N 1                  # number of nodes
