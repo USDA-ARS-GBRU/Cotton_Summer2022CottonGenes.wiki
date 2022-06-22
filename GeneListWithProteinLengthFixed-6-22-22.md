@@ -6,7 +6,7 @@ output: html_notebook
 Making the gene list
 
 # Adding Columns
-```{r}
+```r
 genelist <- read.table("/project/gbru_fy22_cottongenes/DUF_unique.txt", sep = "\t")
 
 colnames(genelist) <- c("pacId", "locusName", "transcriptName", "peptideName",  "Pfam", "Panther", "KOG", "ec", "KO", "GO", "Best-hit-arabi-name", "arabi-symbol", "arabi-defline")
@@ -15,7 +15,7 @@ colnames(genelist) <- c("pacId", "locusName", "transcriptName", "peptideName",  
 # Finding Length of Proteins
 
 
-```{r}
+```r
 library(tidyverse)
 
 proteinlength <-  read.table("/project/gbru_fy22_cottongenes/protein_lengths.txt")[,c(1,2)]
@@ -27,7 +27,7 @@ genelist <- left_join(genelist, proteinlength)
 
 # Histogram
 
-```{r}
+```r
 
 ggplot(genelist, aes(x = proteinLength)) + 
   geom_histogram() +
@@ -37,7 +37,7 @@ ggplot(genelist, aes(x = proteinLength)) +
 ```
 # Pfam
 
-```{r}
+```r
 genelist <- mutate(genelist, goodprotein = proteinLength < 750 & nchar(Pfam) > 0)
 sum(genelist$goodprotein)
 
@@ -46,8 +46,8 @@ View(subset(genelist, goodprotein))
 
 # Gene List with chromsome 
 
-```{r}
-# read in table
+```r
+# read in tble
 genelocation <-  read.table("/project/gbru_fy22_cottongenes/gene_locations_fixed.txt", sep = "\t", header = TRUE)
 
 #create a subset
@@ -61,9 +61,7 @@ genelist <- left_join(genelist, genelocation, by = c("pacId" = "pacid"))
 
 # Plotting Chromosomes
 
-```{r}
-
-
+```r
 ggplot(subset(genelist, !grepl("scaffold", seqid)), 
        aes(x = start/1000000)) +
   geom_density(bw = 2) +
@@ -76,7 +74,7 @@ ggplot(subset(genelist, !grepl("scaffold", seqid)),
 
 ```
 
-```{r}
+```r
 # used to view each chromosome
 view(subset(genelist, seqid == "D03"))
 
@@ -90,7 +88,7 @@ table(genelist$ `arabi-defline`) %>% data.frame() %>% view
 
 # Opening Fasta files for Interpro scan
 
-```{r}
+```r
 # install.packages("seqinr")
 library(seqinr)
 # library(tidyverse)
@@ -106,7 +104,7 @@ fasta <- read.fasta("/project/gbru_fy22_cottongenes/Phytozome/PhytozomeV13/Ghirs
 
 # Add AA sequences to genelist
 
-```{r}
+```r
 genelist <- left_join(genelist, fasta, by = c("peptideName" = "peptideName"))
 # make a copy 
 genelist.old <- genelist
@@ -114,7 +112,7 @@ genelist.old <- genelist
 
 # Making new Fasta files
 
-```{r}
+```r
 # /home/jonathan.zirkel/project/fasta
 # loop that for each row creates a variable for the AA sequence and sequence name, using those name it will make a file that cpmtaoms the AA sequence
 # for(rownumber in 1: nrow(genelist)) {
@@ -128,7 +126,7 @@ genelist.old <- genelist
 
 # Read in Interproscan
 
-```{r}
+```r
 # having a bug here - trying to fix it
 interproscan <- read.table("/project/gbru_fy22_cottongenes/interpro_all.tsv", 
                             sep = "\t", fill = TRUE, 
@@ -146,7 +144,7 @@ length(unique(interproscan $ a1 ))
 
 # Add Interpro Column to genelist
 
-```{r}
+```r
 genelist <- mutate(genelist, "hasinterpro" = peptideName %in% unique(interproscan $ a1))
 
 genelist <- mutate(genelist, "goodprotein" = proteinLength < 750 & (hasinterpro | nchar (Pfam) > 0))
@@ -155,13 +153,13 @@ sum(genelist$goodprotein)
 ```
 # Priority List
 
-```{r}
+```r
 prioritylist <- subset(genelist, goodprotein)
 ```
 
 # Read in RNA seq data and compare to priority proteins
 
-```{r}
+```r
 for(fname in list.files(path = "/project/gbru_fy22_cottongenes/RNAseq")){
  colname <- substr(fname, 1, nchar(fname) - 4)
  RNA <-read.table (paste0("/project/gbru_fy22_cottongenes/RNAseq/", colname, ".txt"))$V1
@@ -177,7 +175,7 @@ table(prioritylist$rank)
 
 # Making a Fasta file of all Prioritylist proteins
 
-```{r}
+```r
 
 # write.fasta(sequences = list(prioritylist$AAsequence), names = prioritylist$peptideName, 
 #               file.out ="/home/jonathan.zirkel/project/assemblies/HAU_v1/UTX.fasta", 
@@ -191,7 +189,7 @@ write(x = paste0(">", prioritylist$peptideName, "\n",  prioritylist$AAsequence, 
 
 # Superfamily/family identification
 
-```{r}
+```r
 
 # interproscan %>% filter(nchar (a13) > 0 | nchar(a6)  > 0 , grepl(".1.p", a1)) %>% distinct(a1) %>% nrow()
 interproscan %>% filter(nchar (a13) > 0 | nchar(a6)  > 0 , grepl(".1.p", a1)) %>% View  
