@@ -11,6 +11,7 @@ echo "R_LIBS_USER=/project/XXXXXX/R4.3/" > ~/.Renviron
 ```r
 install.packages("remotes")
 
+remotes::install_github("igraph/rigraph")
 remotes::install_github("jtlovell/GENESPACE")
 
 if (!requireNamespace("BiocManager", quietly = TRUE))
